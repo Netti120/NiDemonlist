@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NiDemonlist</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111111;
+            color: white;
+        }
+
+        header {
+            position: relative;
+            background: #1b1b1b;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid #333333;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        header p {
+            margin: 7px 0 0;
+            color: #aaaaaa;
+            font-size: 15px;
+        }
+
+        .header-buttons {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-button {
+            padding: 11px 16px;
+            border: 1px solid #444444;
+            border-radius: 8px;
+            background: #292929;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .header-button:hover {
+            background: #383838;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333333;
+            background: #1c1c1c;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        .search::placeholder {
+            color: #777777;
+        }
+
+        .panel {
+            display: none;
+            background: #1c1c1c;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .panel-description {
+            color: #aaaaaa;
+            text-align: center;
+        }
+
+        .date-input {
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #444444;
+            background: #111111;
+            color: white;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        .panel-buttons {
+            text-align: center;
+        }
+
+        .apply-button,
+        .today-button,
+        .back-button {
+            padding: 12px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .apply-button {
+            border: none;
+            background: #444444;
+            color: white;
+        }
+
+        .apply-button:hover {
+            background: #555555;
+        }
+
+        .today-button {
+            border: 1px solid #444444;
+            background: #222222;
+            color: white;
+            margin-left: 5px;
+        }
+
+        .today-button:hover {
+            background: #333333;
+        }
+
+        .back-button {
+            border: 1px solid #444444;
+            background: #292929;
+            color: white;
+            margin-bottom: 22px;
+        }
+
+        .back-button:hover {
+            background: #383838;
+        }
+
+        .time-travel-status {
+            display: none;
+            text-align: center;
+            color: #aaaaaa;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin: 0 0 10px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #aaaaaa;
+            margin: 0 0 25px;
+        }
+
+        .demon {
+            background: #1c1c1c;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .image-container {
+            width: 100%;
+            max-width: 600px;
+            height: 280px;
+            margin: 0 auto 18px;
+            background: #333333;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .demon-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .placeholder {
+            color: #aaaaaa;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .name {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .info {
+            color: #aaaaaa;
+            font-size: 15px;
+            margin: 6px 0;
+        }
+
+        .estimate-rank {
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .no-demons {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            background: #1c1c1c;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            color: #888888;
+            font-size: 18px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 25px 12px 90px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            .header-buttons {
+                top: auto;
+                bottom: 15px;
+                right: 0;
+                left: 0;
+                transform: none;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .header-button {
+                padding: 10px 13px;
+                font-size: 13px;
+            }
+
+            .image-container {
+                height: 220px;
+            }
+
+            .name {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="listTitle">NiDemonlist</h1>
+    <p>Geometry Dash Demonlist by Netti120 on GitHub.</p>
+
+    <div class="header-buttons">
+        <button class="header-button" id="timeTravelButton">
+            Time Travel
+        </button>
+
+        <button class="header-button" id="upcomingLevelsButton">
+            Upcoming Levels
+        </button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div id="mainSection">
+
+        <div class="panel" id="timeTravelPanel">
+            <h2>Time Travel</h2>
+
+            <p class="panel-description">
+                Choose a date to see the demonlist from that date.
+            </p>
+
+            <div class="panel-buttons">
+                <input
+                    type="date"
+                    id="datePicker"
+                    class="date-input"
+                >
+
+                <button class="apply-button" id="applyDate">
+                    Travel
+                </button>
+
+                <button class="today-button" id="returnToday">
+                    Today
+                </button>
+            </div>
+        </div>
+
+        <div class="time-travel-status" id="timeTravelStatus"></div>
+
+        <input
+            id="search"
+            class="search"
+            type="text"
+            placeholder="Search demons..."
+        >
+
+        <div id="demonList"></div>
+
+        <div class="no-demons" id="noDemons">
+            No demons were on the list at this date.
+        </div>
+
+    </div>
+
+    <div id="upcomingSection" style="display: none;">
+
+        <button class="back-button" id="goBackButton">
+            ← Go Back
+        </button>
+
+        <h2 class="section-title">Upcoming Levels</h2>
+
+        <p class="section-description">
+            Levels that could enter the NiDemonlist in the future.
+        </p>
+
+        <input
+            id="upcomingSearch"
+            class="search"
+            type="text"
+            placeholder="Search upcoming levels..."
+        >
+
+        <div id="upcomingList"></div>
+
+        <div class="no-demons" id="noUpcomingLevels">
+            No upcoming levels found.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =====================================================
+   DEMON DATABASE
+===================================================== */
+
+const demons = [
+
+    {
+        name: "GRIEF",
+        createdBy: "icedcave",
+        verifiedBy: "Doggie",
+        verification: "2026-10-04",
+        image: "Grief.jpeg"
+    },
+  {
+        name: "Artemis 13",
+        createdBy: "Mvngo",
+        verifiedBy: "Zoink",
+        verification: "2026-09-09",
+        image: "Artemis 13.jpeg"
+    },
+    {
+        name: "Society",
+        createdBy: "Neomarbilan",
+        verifiedBy: "wPopoff",
+        verification: "2026-06-20",
+        image: "Society.jpeg"
+    },
+    {
+        name: "Thinking Space II",
+        createdBy: "CairoX",
+        verifiedBy: "Zoink",
+        verification: "2025-05-25",
+        image: "Thinking Space II.jpeg"
+    },
+    {
+        name: "Amethyst",
+        createdBy: "iMist",
+        verifiedBy: "Wpopoff",
+        verification: "2025-05-25",
+        image: "Amethyst.jpeg"
+    },
+    {
+        name: "Flamewall",
+        createdBy: "Narwall",
+        verifiedBy: "Cuatrocientos",
+        verification: "2025-09-21",
+        image: "Flamewall.jpeg"
+    },
+    {
+        name: "Tidal Wave",
+        createdBy: "OniLink",
+        verifiedBy: "Zoink",
+        verification: "2023-09-09",
+        image: "Tidal Wave.jpeg"
+    },
+    {
+        name: "Green Bullet",
+        createdBy: "MinaY",
+        verifiedBy: "Nickname09",
+        verification: "2026-06-16",
+        image: "Green Bullet.jpeg"
+    },
+    {
+        name: "ORBIT",
+        createdBy: "MindCap",
+        verifiedBy: "Zoink",
+        verification: "2026-02-10",
+        image: "Orbit.jpeg"
+    },
+    {
+        name: "Antarctic Lights",
+        createdBy: "declanlc",
+        verifiedBy: "Axinity",
+        verification: "2026-07-14",
+        image: "Antarctic Lights.jpeg"
+    },
+    {
+        name: "Nullscapes",
+        createdBy: "Kiba",
+        verifiedBy: "Zoink",
+        verification: "2024-09-03",
+        image: "Nullscapes.jpeg"
+    },
+    {
+        name: "Quanteuse Processing",
+        createdBy: "Renn241 and BlankB",
+        verifiedBy: "Zoink",
+        verification: "2024-12-31",
+        image: "Quanteuse Processing.jpeg"
+    },
+    {
+        name: "BOOBAWAMBA",
+        createdBy: "Akunakunn",
+        verifiedBy: "Eastshark",
+        verification: "2024-10-05",
+        image: "BOOBAWAMBA.jpeg"
+    },
+    {
+        name: "The Bloop",
+        createdBy: "murkkat",
+        verifiedBy: "Zoink",
+        verification: "2026-03-15",
+        image: "The Bloop.jpeg"
+    },
+   {
+        name: "Every End",
+        createdBy: "MindCap",
+        verifiedBy: "Hqmy",
+        verification: "2025-03-16",
+        image: "Every End.jpeg"
+    },
+    {
+        name: "Ashley Wave Trials",
+        createdBy: "OddMod",
+        verifiedBy: "Zoink",
+        verification: "2024-11-02",
+        image: "Ashley Wave Trials.jpeg"
+    },
+  {
+        name: "KILLSTEALER",
+        createdBy: "Rynoxious and Asterion",
+        verifiedBy: "kloone",
+        verification: "2026-04-22",
+        image: "KILLSTEALER.jpeg"
+    },
+    {
+        name: "Subsuming Vortex",
+        createdBy: "SeptaGon7",
+        verifiedBy: "Cursed",
+        verification: "2025-11-10",
+        image: "Subsuming Vortex.jpeg"
+    },
+  {
+        name: "Silent Clubstep",
+        createdBy: "Sailent",
+        verifiedBy: "Paqoe",
+        verification: "2022-07-12",
+        image: "Silent Clubstep.jpeg"
+    },
+  {
+        name: "Penumbral",
+        createdBy: "nxhtrise",
+        verifiedBy: "w3rty",
+        verification: "2026-03-05",
+        image: "Penumbral.jpeg"
+    },
+    {
+        name: "Ultra Paracosm",
+        createdBy: "Renn241 and declanlc",
+        verifiedBy: "Wity",
+        verification: "2026-04-21",
+        image: "Ultra Paracosm.jpeg"
+    },
+    {
+        name: "Andromeda",
+        createdBy: "Insxne97",
+        verifiedBy: "Taiago",
+        verification: "2025-01-19",
+        image: "Andromeda (2).jpeg"
+    },
+    {
+        name: "Anathema",
+        createdBy: "nikrodox",
+        verifiedBy: "Whizkid05",
+        verification: "2024-11-20",
+        image: "Anathema.jpeg"
+    },
+    {
+        name: "Defeated Circles",
+        createdBy: "muriday",
+        verifiedBy: "Zoink",
+        verification: "2025-05-30",
+        image: "Defeated Circles.jpeg"
+    },
+  {
+        name: "Avernus",
+        createdBy: "BoBoBoBoBoBoBo and Pockewindfish",
+        verifiedBy: "Zoink",
+        verification: "2023-03-22",
+        image: "Avernus.jpeg"
+    },
+  {
+        name: "FOREST OF SPIKES",
+        createdBy: "Bimms",
+        verifiedBy: "Brian_Cheese",
+        verification: "2026-07-26",
+        image: "FOREST OF SPIKES.jpeg"
+    },
+  {
+        name: "Acheron",
+        createdBy: "ryamu",
+        verifiedBy: "Zoink",
+        verification: "2022-08-23",
+        image: "Acheron.jpeg"
+    },
+  {
+        name: "METROPOLIS",
+        createdBy: "KZLR",
+        verifiedBy: "Ascended",
+        verification: "2026-07-09",
+        image: "METROPOLIS.jpeg"
+    },
+  {
+        name: "Spectre",
+        createdBy: "xander",
+        verifiedBy: "PersonHuman42",
+        verification: "2024-10-05",
+        image: "Spectre.jpeg"
+    },
+  {
+        name: "Menace",
+        createdBy: "Arraegen",
+        verifiedBy: "Whizkid05",
+        verification: "2024-07-14",
+        image: "Menace.jpeg"
+    },
+  {
+        name: "Abyss of Darkness",
+        createdBy: "Exen",
+        verifiedBy: "Cursed",
+        verification: "2022-04-03",
+        image: "Abyss of Darkness.jpeg"
+    },
+    {
+        name: "Tunnel of Despair",
+        createdBy: "Exen",
+        verifiedBy: "Zoink",
+        verification: "2023-06-07",
+        image: "Tunnel of Despair.jpeg"
+    },
+    {
+        name: "Kyouki",
+        createdBy: "Demishio",
+        verifiedBy: "Demishio",
+        verification: "2022-11-24",
+        image: "Kyouki.jpeg"
+    },
+    {
+        name: "Sacrifice",
+        createdBy: "Laniakea",
+        verifiedBy: "Laniakea",
+        verification: "2026-05-24",
+        image: "Sacrifice.jpeg"
+    },
+    {
+        name: "Based After Based",
+        createdBy: "Akunakunn",
+        verifiedBy: "DiamondSplash",
+        verification: "2024-09-27",
+        image: "Based After Based.jpeg"
+    },
+    {
+        name: "Cognitohazard",
+        createdBy: "MercuryDT",
+        verifiedBy: "Whizkid05",
+        verification: "2026-02-19",
+        image: "Cognitohazard.jpeg"
+    },
+    {
+        name: "The Lightning Rod",
+        createdBy: "Lavatrex",
+        verifiedBy: "Lavatrex",
+        verification: "2023-08-29",
+        image: "The Lightning Rod.jpeg"
+    },
+    {
+        name: "Deimos",
+        createdBy: "ItsHybrid",
+        verifiedBy: "Doggie",
+        verification: "2023-08-05",
+        image: "Deimos.jpeg"
+    },
+    {
+        name: "Maniacal Chains",
+        createdBy: "LordDivinity",
+        verifiedBy: "spcreat",
+        verification: "2026-04-09",
+        image: "Maniacal Chains.jpeg"
+    },
+    {
+        name: "Slaughterhouse",
+        createdBy: "icedcave",
+        verifiedBy: "Doggie",
+        verification: "2021-12-19",
+        image: "Slaughterhouse.jpeg"
+    },
+    {
+        name: "Subterminal Point",
+        createdBy: "SyQual",
+        verifiedBy: "PoCle",
+        verification: "2024-12-29",
+        image: "Subterminal Point.jpeg"
+    },
+    {
+        name: "KOCMOC",
+        createdBy: "Vernam",
+        verifiedBy: "Zoink",
+        verification: "2023-05-13",
+        image: "KOCMOC.jpeg"
+    },
+    {
+        name: "BEING HOME",
+        createdBy: "Turtl123",
+        verifiedBy: "goobs47",
+        verification: "2025-12-29",
+        image: "Being Home.jpeg"
+    },
+    {
+        name: "Zorin",
+        createdBy: "SnowEye",
+        verifiedBy: "9i",
+        verification: "2026-02-27",
+        image: "Zorin.jpeg"
+    },
+    {
+        name: "Prismline",
+        createdBy: "ItsHarryy",
+        verifiedBy: "Wain",
+        verification: "2026-03-07",
+        image: "Prismline.jpeg"
+    },
+    {
+        name: "CHIL",
+        createdBy: "McCoco",
+        verifiedBy: "McCoco",
+        verification: "2025-08-31",
+        image: "CHIL.jpeg"
+    },
+    {
+        name: "Sakupen Circles",
+        createdBy: "DrCuber and GhostVandalf",
+        verifiedBy: "Diamond",
+        verification: "2021-12-29",
+        image: "Sakupen Circles.jpeg"
+    },
+    {
+        name: "The Salt Factory",
+        createdBy: "Nickname09",
+        verifiedBy: "Nickname09",
+        verification: "2024-12-14",
+        image: "The Salt Factory.jpeg"
+    },
+    {
+        name: "Master of Puppets",
+        createdBy: "TheZinkYT",
+        verifiedBy: "Scotchtape",
+        verification: "2026-03-23",
+        image: "Master of Puppets.jpeg"
+    },
+    {
+        name: "Silentlocked",
+        createdBy: "GDSkele",
+        verifiedBy: "TFIBB",
+        verification: "2025-01-07",
+        image: "Silentlocked.jpeg"
+    },
+    {
+        name: "Eyes in the Water",
+        createdBy: "hawkyre",
+        verifiedBy: "LordVadercraft",
+        verification: "2023-10-27",
+        image: "Eyes in the Water.jpeg"
+    },
+    {
+        name: "CONVULSION",
+        createdBy: "stellar",
+        verifiedBy: "Whizkid05",
+        verification: "2024-12-23",
+        image: "CONVULSION.jpeg"
+    },
+    {
+        name: "Snowbound",
+        createdBy: "Amplitron",
+        verifiedBy: "Amplitron",
+        verification: "2025-06-04",
+        image: "Snowbound.jpeg"
+    },
+    {
+        name: "Firework",
+        createdBy: "Vernam",
+        verifiedBy: "Trick",
+        verification: "2021-10-29",
+        image: "Firework.jpeg"
+    },
+    {
+        name: "Through The Gates",
+        createdBy: "Maestro Illuminati",
+        verifiedBy: "Zoink",
+        verification: "2023-10-12",
+        image: "Through The Gates.jpeg"
+    },
+    {
+        name: "Apocalyptic Trilogy",
+        createdBy: "Zimnyte and Endy",
+        verifiedBy: "polterghast",
+        verification: "2024-12-24",
+        image: "Apocalyptic Trilogy.jpeg"
+    },
+    {
+        name: "Pinnacle of Life",
+        createdBy: "s3batr0nic and skzyl",
+        verifiedBy: "vonic",
+        verification: "2026-07-03",
+        image: "Pinnacle of Life.jpeg"
+    },
+    {
+        name: "NervHell",
+        createdBy: "WillyGD",
+        verifiedBy: "ChopBlox",
+        verification: "2026-06-28",
+        image: "NervHell.jpeg"
+    },
+    {
+        name: "KOSETSU",
+        createdBy: "ffwe",
+        verifiedBy: "Taiago",
+        verification: "2024-08-25",
+        image: "KOSETSU.jpeg"
+    },
+    {
+        name: "BLAZEIT",
+        createdBy: "rollthedice666",
+        verifiedBy: "turtlgd",
+        verification: "2026-06-28",
+        image: "BLAZEIT.jpeg"
+    },
+    {
+        name: "Voltage",
+        createdBy: "Phantom7Ks",
+        verifiedBy: "maybee",
+        verification: "2026-01-17",
+        image: "Voltage.jpeg"
+    },
+    {
+        name: "NOMAD",
+        createdBy: "ReeseVT",
+        verifiedBy: "Laniakea",
+        verification: "2025-02-13",
+        image: "NOMAD.jpeg"
+    },
+    {
+        name: "Loops of Fury",
+        createdBy: "Enfur",
+        verifiedBy: "Cork",
+        verification: "2025-10-01",
+        image: "Loops of Fury.jpeg"
+    },
+    {
+        name: "Fracture",
+        createdBy: "Arrowgazi",
+        verifiedBy: "Dezstro",
+        verification: "2025-06-02",
+        image: "Fracture.jpeg"
+    },
+    {
+        name: "Poocubed",
+        createdBy: "Lisp",
+        verifiedBy: "kyass",
+        verification: "2022-11-01",
+        image: "Poocubed.jpeg"
+    },
+    {
+        name: "Calibrate",
+        createdBy: "Bamvie",
+        verifiedBy: "Blebae",
+        verification: "2026-03-30",
+        image: "Calibrate.jpeg"
+    },
+    {
+        name: "Minusdry",
+        createdBy: "CDMusic",
+        verifiedBy: "Varium",
+        verification: "2023-03-18",
+        image: "Minusdry.jpeg"
+    },
+    {
+        name: "Deadlier Clubstep",
+        createdBy: "HeroZombie80",
+        verifiedBy: "Jenath",
+        verification: "2023-10-20",
+        image: "Deadlier Clubstep.jpeg"
+    },
+    {
+        name: "The Hallucination",
+        createdBy: "SyQual and VoTcHi",
+        verifiedBy: "VoTcHi",
+        verification: "2022-06-19",
+        image: "The Hallucination.jpeg"
+    },
+    {
+        name: "COMBUSTION",
+        createdBy: "Cersia and Slithium",
+        verifiedBy: "Slithium",
+        verification: "2023-09-11",
+        image: "COMBUSTION.jpeg"
+    },
+    {
+        name: "Saul Goodman",
+        createdBy: "Renn241",
+        verifiedBy: "bloom",
+        verification: "2023-05-03",
+        image: "Saul Goodman.jpeg"
+    },
+    {
+        name: "BRITNEY NO SCLEARS",
+        createdBy: "wabas",
+        verifiedBy: "Scotchtape",
+        verification: "2025-08-29",
+        image: "BRITNEY NO SCLEARS.jpeg"
+    },
+    {
+        name: "Stellar Night",
+        createdBy: "icedcave",
+        verifiedBy: "Tuggy",
+        verification: "2022-08-29",
+        image: "Stellar Night.jpeg"
+    },
+    {
+        name: "Gaggatrondra",
+        createdBy: "JCMoon",
+        verifiedBy: "Zeronium",
+        verification: "2025-02-09",
+        image: "Gaggatrondra.jpeg"
+    },
+    {
+        name: "Sevvend Clubstep",
+        createdBy: "IMINAY",
+        verifiedBy: "Vorten",
+        verification: "2025-06-04",
+        image: "Sevvend Clubstep.jpeg"
+    },
+    {
+        name: "Edge of Destiny",
+        createdBy: "CDMusic",
+        verifiedBy: "polterghast",
+        verification: "2023-03-09",
+        image: "Edge of Destiny.jpeg"
+    },
+    {
+        name: "Losing Your Mind",
+        createdBy: "GDgalaxygaming",
+        verifiedBy: "Laysah",
+        verification: "2026-05-02",
+        image: "Losing Your Mind.jpeg"
+    },
+    {
+        name: "Haunted Ship",
+        createdBy: "awesomeme360",
+        verifiedBy: "Gnamolor",
+        verification: "2026-06-26",
+        image: "Haunted Ship.jpeg"
+    },
+    {
+        name: "The Plunge",
+        createdBy: "Dolabill",
+        verifiedBy: "Gokill",
+        verification: "2024-12-19",
+        image: "The Plunge.jpeg"
+    },
+    {
+        name: "Solar Flare",
+        createdBy: "Linear and Rynoxious",
+        verifiedBy: "swiborg",
+        verification: "2023-04-29",
+        image: "Solar Flare.jpeg"
+    },
+    {
+        name: "The Catacombs",
+        createdBy: "Cersia and Snap",
+        verifiedBy: "Slithium",
+        verification: "2024-04-20",
+        image: "The Catacombs.jpeg"
+    },
+    {
+        name: "Mayhem",
+        createdBy: "Vernam",
+        verifiedBy: "LordVadercraft",
+        verification: "2022-08-07",
+        image: "Mayhem.jpeg"
+    },
+    {
+        name: "LIMBO",
+        createdBy: "MindCap",
+        verifiedBy: "BGram",
+        verification: "2022-11-26",
+        image: "LIMBO.jpeg"
+    },
+    {
+        name: "Codependence",
+        createdBy: "TCTeam",
+        verifiedBy: "Pukklez",
+        verification: "2023-06-04",
+        image: "Codependence.jpeg"
+    },
+    {
+        name: "Collapse",
+        createdBy: "Nexel",
+        verifiedBy: "Nexel",
+        verification: "2024-12-20",
+        image: "Collapse.jpeg"
+    },
+    {
+        name: "Belladonna",
+        createdBy: "Vernam",
+        verifiedBy: "exsii",
+        verification: "2023-09-26",
+        image: "Belladonna.jpeg"
+    },
+
+    /* HISTORICAL DEMONS */
+
+    {
+        name: "Zodiac",
+        createdBy: "Bianox",
+        verifiedBy: "Technical",
+        verification: "2019-04-09",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Zodiac.jpeg"
+    },
+    {
+        name: "Bloodlust",
+        createdBy: "Manix648",
+        verifiedBy: "Knobbelboy",
+        verification: "2018-02-20",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Bloodlust.jpeg"
+    },
+    {
+        name: "Sonic Wave",
+        createdBy: "Cyclic",
+        verifiedBy: "Sunix",
+        verification: "2016-11-25",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Sonic Wave.jpeg"
+    },
+    {
+        name: "Yatagarasu",
+        createdBy: "Riot and Viprin",
+        verifiedBy: "TrusTa",
+        verification: "2017-01-13",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Yatagarasu.jpeg"
+    },
+    {
+        name: "Erebus",
+        createdBy: "Rustam and Ilrell",
+        verifiedBy: "BoldStep",
+        verification: "2017-03-19",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Erebus.jpeg"
+    },
+    {
+        name: "Artificial Ascent",
+        createdBy: "Viprin",
+        verifiedBy: "Combined",
+        verification: "2016-12-11",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Artificial Ascent.jpeg"
+    },
+    {
+        name: "Phobos",
+        createdBy: "GMTSean",
+        verifiedBy: "KrmaL",
+        verification: "2016-05-12",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Phobos.jpeg"
+    },
+    {
+        name: "Sakupen Hell",
+        createdBy: "Noobas",
+        verifiedBy: "TrusTa",
+        verification: "2016-08-14",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Sakupen Hell.jpeg"
+    },
+    {
+        name: "Betrayal of Fate",
+        createdBy: "weoweoteo and xcy-7",
+        verifiedBy: "BlassCFB",
+        verification: "2016-09-03",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Betrayal of Fate.jpeg"
+    },
+    {
+        name: "Bloodbath",
+        createdBy: "Riot",
+        verifiedBy: "Riot",
+        verification: "2015-08-12",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Bloodbath.jpeg"
+    },
+    {
+        name: "The Hell Factory",
+        createdBy: "TeamN2",
+        verifiedBy: "Powerbomb",
+        verification: "2015-12-27",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "The Hell Factory.jpeg"
+    },
+    {
+        name: "New Down Bass",
+        createdBy: "Spectra",
+        verifiedBy: "TigerXero",
+        verification: "2017-02-07",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "New Down Bass.jpeg"
+    },
+    {
+        name: "A Bizarre Phantasm",
+        createdBy: "TeamN2",
+        verifiedBy: "GoodSmile",
+        verification: "2016-04-11",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "A Bizarre Phantasm.jpeg"
+    },
+    {
+        name: "Conical Depression",
+        createdBy: "KrmaL",
+        verifiedBy: "KrmaL",
+        verification: "2016-03-10",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Conical Depression.jpeg"
+    },
+    {
+        name: "Aftermath",
+        createdBy: "Unknown",
+        verifiedBy: "Unknown",
+        verification: "9999-01-01",
+        fallOff: "9999-01-02",
+        historical: true,
+        image: "Aftermath.jpeg"
+    },
+    {
+        name: "Plasma Pulse III",
+        createdBy: "Smokes and Giron",
+        verifiedBy: "Smokes",
+        verification: "2016-05-25",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Plasma Pulse III.jpeg"
+    },
+    {
+        name: "Audio Extraction",
+        createdBy: "GoodSmile",
+        verifiedBy: "GoodSmile",
+        verification: "2016-08-07",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Audio Extraction.jpeg"
+    },
+    {
+        name: "Heartbeat",
+        createdBy: "KrmaL",
+        verifiedBy: "KrmaL",
+        verification: "2016-05-30",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Heartbeat.jpeg"
+    },
+    {
+        name: "The Ultimate Phase",
+        createdBy: "Andromeda",
+        verifiedBy: "Andromeda",
+        verification: "2020-05-27",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "The Ultimate Phase.jpeg"
+    },
+    {
+        name: "Retention",
+        createdBy: "WOOGI1411",
+        verifiedBy: "WOOGI1411",
+        verification: "2016-04-08",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Retention.jpeg"
+    },
+    {
+        name: "Red World Rebirth",
+        createdBy: "Viprin",
+        verifiedBy: "Riot",
+        verification: "2016-05-22",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Red World Rebirth.jpeg"
+    },
+    {
+        name: "Allegiance",
+        createdBy: "nikrodox",
+        verifiedBy: "Rewayde",
+        verification: "2016-06-14",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Allegiance.jpeg"
+    },
+    {
+        name: "The Flawless",
+        createdBy: "AlexOnYT",
+        verifiedBy: "TrusTa",
+        verification: "2016-07-01",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "The Flawless.jpeg"
+    },
+    {
+        name: "AcropoliX",
+        createdBy: "SoulsTRK",
+        verifiedBy: "SoulsTRK",
+        verification: "2016-04-28",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "AcropoliX.jpeg"
+    },
+    {
+        name: "Cataclysm",
+        createdBy: "Ggb0y",
+        verifiedBy: "Riot",
+        verification: "2016-01-15",
+        fallOff: "2021-10-28",
+        historical: true,
+        image: "Cataclysm.jpeg"
+    },
+    {
+        name: "Old Cataclysm",
+        createdBy: "Ggb0y",
+        verifiedBy: "Giron",
+        verification: "2015-05-14",
+        fallOff: "2016-01-15",
+        historical: true,
+        image: "Old Cataclysm.jpeg"
+    },
+    {
+        name: "Old The Ultimate Phase",
+        createdBy: "Andromeda",
+        verifiedBy: "GMDElite",
+        verification: "2015-07-29",
+        fallOff: "2016-06-21",
+        historical: true,
+        image: "Old The Ultimate Phase (2).jpeg"
+    },
+    {
+        name: "Nerfed The Ultimate Phase",
+        createdBy: "Andromeda",
+        verifiedBy: "Andromeda",
+        verification: "2016-06-21",
+        fallOff: "2019-07-05",
+        historical: true,
+        image: "Nerfed The Ultimate Phase.jpeg"
+    },
+    {
+        name: "Old Down Bass",
+        createdBy: "Spectra",
+        verifiedBy: "RedUniverse",
+        verification: "2015-10-29",
+        fallOff: "2017-02-07",
+        historical: true,
+        image: "Old Down Bass.jpeg"
+    }
+];
+
+/* =====================================================
+   NIDEMONLIST ORDER
+===================================================== */
+
+const masterOrder = [
+    "GRIEF",
+    "Artemis 13",
+    "Society",
+    "Thinking Space II",
+    "Amethyst",
+    "Flamewall",
+    "Tidal Wave",
+    "Green Bullet",
+    "ORBIT",
+    "Antarctic Lights",
+    "Nullscapes",
+    "Quanteuse Processing",
+    "BOOBAWAMBA",
+    "The Bloop",
+    "Every End",
+    "Ashley Wave Trials",
+    "KILLSTEALER",
+    "Subsuming Vortex",
+    "Silent Clubstep",
+    "Penumbral",
+    "Ultra Paracosm",
+    "Andromeda",
+    "Anathema",
+    "Defeated Circles",
+    "Avernus",
+    "FOREST OF SPIKES",
+    "Acheron",
+    "METROPOLIS",
+    "Spectre",
+    "Menace",
+    "Abyss of Darkness",
+    "Tunnel of Despair",
+    "Kyouki",
+    "Sacrifice",
+    "Based After Based",
+    "Cognitohazard",
+    "The Lightning Rod",
+    "Maniacal Chains",
+    "Slaughterhouse",
+    "Subterminal Point",
+    "KOCMOC",
+    "BEING HOME",
+    "Deimos",
+    "Zorin",
+    "Prismline",
+    "CHIL",
+    "Sakupen Circles",
+    "The Salt Factory",
+    "Master of Puppets",
+    "Silentlocked",
+    "Eyes in the Water",
+    "CONVULSION",
+    "Snowbound",
+    "Firework",
+    "Through The Gates",
+    "Apocalyptic Trilogy",
+    "Pinnacle of Life",
+    "NervHell",
+    "KOSETSU",
+    "BLAZEIT",
+    "Voltage",
+    "NOMAD",
+    "Loops of Fury",
+    "Fracture",
+    "Poocubed",
+    "Calibrate",
+    "Minusdry",
+    "Deadlier Clubstep",
+    "The Hallucination",
+    "COMBUSTION",
+    "Saul Goodman",
+    "BRITNEY NO SCLEARS",
+    "Stellar Night",
+    "Gaggatrondra",
+    "Sevvend Clubstep",
+    "Edge of Destiny",
+    "Losing Your Mind",
+    "Haunted Ship",
+    "The Plunge",
+    "Solar Flare",
+    "The Catacombs",
+    "Mayhem",
+    "LIMBO",
+    "Codependence",
+    "Collapse",
+    "Belladonna"
+];
+
+/* =====================================================
+   HISTORICAL ORDER
+===================================================== */
+
+const historicalOrder = [
+    "Zodiac",
+    "Bloodlust",
+    "Sonic Wave",
+    "Yatagarasu",
+    "Erebus",
+    "Artificial Ascent",
+    "Phobos",
+    "Sakupen Hell",
+    "Betrayal of Fate",
+    "Bloodbath",
+    "The Hell Factory",
+    "New Down Bass",
+    "A Bizarre Phantasm",
+    "Conical Depression",
+    "Aftermath",
+    "Plasma Pulse III",
+    "Audio Extraction",
+    "Heartbeat",
+    "The Ultimate Phase",
+    "Retention",
+    "Red World Rebirth",
+    "Allegiance",
+    "The Flawless",
+    "AcropoliX",
+    "Cataclysm",
+    "Old Cataclysm",
+    "Old The Ultimate Phase",
+    "Nerfed The Ultimate Phase",
+    "Old Down Bass"
+];
+
+/* =====================================================
+   UPCOMING LEVELS DATABASE
+===================================================== */
+
+const upcomingLevels = [
+    {
+        name: "IT MEANS EVERYTHING",
+        createdBy: "VelYT",
+        verifier: "Waltty",
+        estimateRank: "#10",
+        image: "IT MEANS EVERYTHING.jpeg"
+    },
+    {
+        name: "Labyrinth",
+        createdBy: "SyQual",
+        verifier: "GGonop",
+        estimateRank: "#10",
+        image: "Labyrinth.jpeg"
+    },
+    {
+        name: "Lesopowal",
+        createdBy: "Inex",
+        verifier: "Bacon",
+        estimateRank: "#14",
+        image: "Lesopowal.jpeg"
+    },
+    {
+        name: "Herr Machine",
+        createdBy: "HerrTeam",
+        verifier: "Bonn",
+        estimateRank: "#15",
+        image: "Herr Machine.jpeg"
+    },
+    {
+        name: "Azure Flare",
+        createdBy: "ItsHybrid",
+        verifier: "Diamond",
+        estimateRank: "#17",
+        image: "Azure Flare.jpeg"
+    },
+    {
+        name: "I N J U R Y",
+        createdBy: "NineDice",
+        verifier: "Doggie",
+        estimateRank: "#17",
+        image: "I N J U R Y.jpeg"
+    },
+    {
+        name: "Old Orochi",
+        createdBy: "Platnuu",
+        verifier: "SeptaGon7",
+        estimateRank: "#19",
+        image: "Old Orochi.jpeg"
+    },
+    {
+        name: "Aquamarine",
+        createdBy: "sincos",
+        verifier: "seels",
+        estimateRank: "#25",
+        image: "Aquamarine.jpeg"
+    }
+];
+
+/* =====================================================
+   DATE SETTINGS STATE
+===================================================== */
+
+let currentDate = "";
+
+/* =====================================================
+   TIME AGO
+===================================================== */
+
+function getTimeAgo(date, selectedDate) {
+    const now = new Date(selectedDate + "T00:00:00");
+    const difference = now.getTime() - date.getTime();
+
+    if (difference < 0) {
+        return "Not Verified Yet";
+    }
+
+    const totalDays = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const totalWeeks = Math.floor(totalDays / 7);
+    const totalMonths = Math.floor(totalDays / 30.4375);
+    const totalYears = Math.floor(totalDays / 365.2425);
+
+    if (totalYears >= 1) {
+        return totalYears +
+            (totalYears === 1 ? " Year Ago" : " Years Ago");
+    }
+
+    if (totalMonths >= 1) {
+        return totalMonths +
+            (totalMonths === 1 ? " Month Ago" : " Months Ago");
+    }
+
+    if (totalWeeks >= 1) {
+        return totalWeeks +
+            (totalWeeks === 1 ? " Week Ago" : " Weeks Ago");
+    }
+
+    if (totalDays >= 1) {
+        return totalDays +
+            (totalDays === 1 ? " Day Ago" : " Days Ago");
+    }
+
+    return "Today";
+}
+
+/* =====================================================
+   DEMON EXISTS
+===================================================== */
+
+function demonExists(demon, selectedDate) {
+    if (selectedDate < demon.verification) {
+        return false;
+    }
+
+    if (demon.fallOff && selectedDate >= demon.fallOff) {
+        return false;
+    }
+
+    return true;
+}
+
+/* =====================================================
+   GET AVAILABLE DEMONS
+===================================================== */
+
+function getAvailableDemons(selectedDate) {
+    const currentDemons = masterOrder
+        .map(function(name) {
+            return demons.find(function(demon) {
+                return demon.name === name;
+            });
+        })
+        .filter(function(demon) {
+            return demon &&
+                !demon.historical &&
+                demonExists(demon, selectedDate);
+        });
+
+    const historicalDemons = historicalOrder
+        .map(function(name) {
+            return demons.find(function(demon) {
+                return demon.name === name;
+            });
+        })
+        .filter(function(demon) {
+            return demon &&
+                demon.historical &&
+                demonExists(demon, selectedDate);
+        });
+
+    return [
+        ...currentDemons,
+        ...historicalDemons
+    ];
+}
+
+/* =====================================================
+   RENDER MAIN LIST
+===================================================== */
+
+function renderList(selectedDate) {
+    const list = document.getElementById("demonList");
+    const noDemons = document.getElementById("noDemons");
+
+    list.innerHTML = "";
+
+    const availableDemons = getAvailableDemons(selectedDate);
+
+    noDemons.style.display =
+        availableDemons.length === 0 ? "block" : "none";
+
+    availableDemons.forEach(function(demon, index) {
+        const rank = index + 1;
+        const card = document.createElement("div");
+
+        card.className = "demon";
+        card.dataset.name = demon.name;
+
+        card.innerHTML = `
+            <div class="image-container">
+                <img
+                    class="demon-image"
+                    src="${demon.image}"
+                    alt="${demon.name}"
+                >
+            </div>
+
+            <div class="name">
+                #${rank} - ${demon.name}
+            </div>
+
+            <div class="info">
+                Created By: ${demon.createdBy}
+            </div>
+
+            <div class="info">
+                Verified By: ${demon.verifiedBy}
+            </div>
+
+            <div class="info">
+                Verified: ${getTimeAgo(
+                    new Date(demon.verification + "T00:00:00"),
+                    selectedDate
+                )}
+            </div>
+        `;
+
+        const image = card.querySelector(".demon-image");
+
+        image.onerror = function() {
+            image.replaceWith(
+                createPlaceholder("Image unavailable")
+            );
+        };
+
+        list.appendChild(card);
+    });
+
+    applyMainSearch();
+}
+
+/* =====================================================
+   IMAGE PLACEHOLDER
+===================================================== */
+
+function createPlaceholder(message) {
+    const placeholder = document.createElement("div");
+
+    placeholder.className = "placeholder";
+    placeholder.textContent = message;
+
+    return placeholder;
+}
+
+/* =====================================================
+   RENDER UPCOMING LEVELS
+===================================================== */
+
+function renderUpcomingLevels() {
+    const list = document.getElementById("upcomingList");
+    const noLevels = document.getElementById("noUpcomingLevels");
+
+    list.innerHTML = "";
+
+    noLevels.style.display =
+        upcomingLevels.length === 0 ? "block" : "none";
+
+    upcomingLevels.forEach(function(level) {
+        const card = document.createElement("div");
+
+        card.className = "demon";
+        card.dataset.name = level.name;
+
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "image-container";
+
+        const image = document.createElement("img");
+        image.className = "demon-image";
+        image.src = level.image || "";
+        image.alt = level.name;
+
+        image.onerror = function() {
+            image.replaceWith(
+                createPlaceholder("Image unavailable")
+            );
+        };
+
+        if (!level.image) {
+            image.replaceWith(
+                createPlaceholder("No image provided")
+            );
+        }
+
+        imageContainer.appendChild(image);
+
+        if (!level.image) {
+            imageContainer.innerHTML = "";
+            imageContainer.appendChild(
+                createPlaceholder("No image provided")
+            );
+        }
+
+        const name = document.createElement("div");
+        name.className = "name";
+        name.textContent = level.name;
+
+        const creator = document.createElement("div");
+        creator.className = "info";
+        creator.textContent =
+            "Created By: " + (level.createdBy || "Unknown");
+
+        const verifier = document.createElement("div");
+        verifier.className = "info";
+        verifier.textContent =
+            "Verified By: " + (level.verifier || "TBD");
+
+        const estimate = document.createElement("div");
+        estimate.className = "estimate-rank";
+        estimate.textContent =
+            "Estimated Rank: " + (level.estimateRank || "TBD");
+
+        card.appendChild(imageContainer);
+        card.appendChild(name);
+        card.appendChild(creator);
+        card.appendChild(verifier);
+        card.appendChild(estimate);
+
+        list.appendChild(card);
+    });
+
+    applyUpcomingSearch();
+}
+
+/* =====================================================
+   DATE SETTINGS
+===================================================== */
+
+const firstDate = "2015-01-01";
+const today = new Date();
+
+const todayString =
+    today.getFullYear() +
+    "-" +
+    String(today.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(today.getDate()).padStart(2, "0");
+
+const datePicker = document.getElementById("datePicker");
+
+datePicker.min = firstDate;
+datePicker.max = todayString;
+datePicker.value = todayString;
+
+currentDate = todayString;
+
+/* =====================================================
+   SECTION NAVIGATION
+===================================================== */
+
+const mainSection = document.getElementById("mainSection");
+const upcomingSection = document.getElementById("upcomingSection");
+
+const timeTravelButton =
+    document.getElementById("timeTravelButton");
+
+const timeTravelPanel =
+    document.getElementById("timeTravelPanel");
+
+const upcomingLevelsButton =
+    document.getElementById("upcomingLevelsButton");
+
+const goBackButton =
+    document.getElementById("goBackButton");
+
+function showMainSection() {
+    upcomingSection.style.display = "none";
+    mainSection.style.display = "block";
+
+    upcomingLevelsButton.style.display = "";
+    timeTravelButton.style.display = "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "auto"
+    });
+}
+
+function showUpcomingSection() {
+    mainSection.style.display = "none";
+    upcomingSection.style.display = "block";
+
+    timeTravelButton.style.display = "none";
+    upcomingLevelsButton.style.display = "none";
+
+    renderUpcomingLevels();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "auto"
+    });
+}
+
+upcomingLevelsButton.addEventListener("click", function() {
+    showUpcomingSection();
+});
+
+goBackButton.addEventListener("click", function() {
+    showMainSection();
+});
+
+/* =====================================================
+   TIME TRAVEL PANEL
+===================================================== */
+
+timeTravelButton.addEventListener("click", function() {
+    timeTravelPanel.style.display =
+        timeTravelPanel.style.display === "block"
+            ? "none"
+            : "block";
+});
+
+/* =====================================================
+   TRAVEL
+===================================================== */
+
+function travelToDate(selectedDate) {
+    currentDate = selectedDate;
+
+    renderList(selectedDate);
+
+    const status =
+        document.getElementById("timeTravelStatus");
+
+    if (selectedDate === todayString) {
+        status.style.display = "none";
+    } else {
+        const date = new Date(selectedDate + "T00:00:00");
+
+        const formatted = date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+        status.style.display = "block";
+        status.textContent =
+            "Viewing NiDemonlist from " + formatted;
+    }
+
+    document.getElementById("search").value = "";
+
+    applyMainSearch();
+}
+
+/* =====================================================
+   APPLY DATE
+===================================================== */
+
+document.getElementById("applyDate").addEventListener("click", function() {
+    if (datePicker.value) {
+        travelToDate(datePicker.value);
+    }
+});
+
+/* =====================================================
+   TODAY
+===================================================== */
+
+document.getElementById("returnToday").addEventListener("click", function() {
+    datePicker.value = todayString;
+    travelToDate(todayString);
+});
+
+/* =====================================================
+   MAIN LIST SEARCH
+===================================================== */
+
+const mainSearch = document.getElementById("search");
+
+function applyMainSearch() {
+    const searchText = mainSearch.value.toLowerCase().trim();
+
+    const cards = document.querySelectorAll("#demonList .demon");
+
+    cards.forEach(function(card) {
+        const name = card.dataset.name.toLowerCase();
+
+        card.style.display =
+            name.includes(searchText) ? "block" : "none";
+    });
+}
+
+mainSearch.addEventListener("input", function() {
+    applyMainSearch();
+});
+
+/* =====================================================
+   UPCOMING LEVELS SEARCH
+===================================================== */
+
+const upcomingSearch = document.getElementById("upcomingSearch");
+
+function applyUpcomingSearch() {
+    const searchText = upcomingSearch.value.toLowerCase().trim();
+
+    const cards = document.querySelectorAll("#upcomingList .demon");
+
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+        const name = card.dataset.name.toLowerCase();
+        const matches = name.includes(searchText);
+
+        card.style.display = matches ? "block" : "none";
+
+        if (matches) {
+            visibleCount++;
+        }
+    });
+
+    document.getElementById("noUpcomingLevels").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+upcomingSearch.addEventListener("input", function() {
+    applyUpcomingSearch();
+});
+
+/* =====================================================
+   START
+===================================================== */
+
+travelToDate(todayString);
+
+</script>
+
+</body>
+</html>
